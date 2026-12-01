@@ -1,8 +1,6 @@
 <a id="project-overview-added"></a>
 
-[프로젝트 안내](#project-overview-added) · [기존 README 전체 내용](#original-readme-preserved)
-
-# Django Blog REST API · APIView
+# Django 블로그 REST API
 
 **Django 블로그를 JSON 기반 API로 바꾸며 직렬화, 요청 처리, 인증 권한을 학습한 프로젝트입니다.**
 
