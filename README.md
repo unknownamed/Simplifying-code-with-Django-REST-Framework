@@ -10,9 +10,9 @@
 
 ## API 시연
 
-<a href="docs/images/drf-apiview-api-demo.gif"><img src="docs/images/drf-apiview-api-demo.gif" width="720" alt="Django APIView 게시글 목록 조회, 상세 조회, 제목 수정과 삭제"></a>
+<a href="https://cdn.jsdelivr.net/gh/unknownamed/Simplifying-code-with-Django-REST-Framework@65578e5235554922dd413dc4ba2eb661a458174d/docs/demo/playback.mp4"><img src="docs/images/drf-apiview-api-demo.gif" width="720" alt="Django APIView 게시글 목록 조회, 상세 조회, 제목 수정과 삭제"></a>
 
-[시연 영상 재생](docs/demo/playback.mp4)
+[시연 영상 재생](https://cdn.jsdelivr.net/gh/unknownamed/Simplifying-code-with-Django-REST-Framework@65578e5235554922dd413dc4ba2eb661a458174d/docs/demo/playback.mp4)
 
 별도 로컬 SQLite DB에 준비한 데모 글로 목록 조회 → 상세 조회 → 제목 수정 → 변경 확인 → 삭제(204) → 빈 목록 확인을 실행했습니다. GIF는 실제 HTTP 요청·응답을 16:9 화면으로 정리한 기록입니다.
 
