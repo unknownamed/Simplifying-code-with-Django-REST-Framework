@@ -4,10 +4,6 @@
 
 함수형 API 뷰에서 `APIView`로 코드를 정리한 과정과 Insomnia 요청·응답 기록을 담았습니다.
 
-`Python` · `Django 6.0.4` · `Django REST Framework` · `SQLite` · `Insomnia`
-
-[전체 구현 기록](LEARNING-NOTES.md) · [이전: Django 블로그](https://github.com/unknownamed/Django-Girls-tutorial-follow) · [다음: ViewSet 리팩터링](https://github.com/unknownamed/Django-REST-Framework-Refactoring)
-
 ## API 시연
 
 <img src="docs/images/drf-apiview-api-demo.gif" width="720" alt="Django APIView 게시글 목록 조회, 상세 조회, 제목 수정과 삭제">
@@ -19,6 +15,10 @@
 현재 POST의 작성자 저장 제약 때문에 생성 단계는 포함하지 않았습니다. 데모 글은 Django 모델을 통해 미리 준비했습니다.
 
 [실행 환경과 캡처 과정](docs/demo-capture.md)
+
+`Python` · `Django 6.0.4` · `Django REST Framework` · `SQLite` · `Insomnia`
+
+[전체 구현 기록](LEARNING-NOTES.md) · [이전: Django 블로그](https://github.com/unknownamed/Django-Girls-tutorial-follow) · [다음: ViewSet 리팩터링](https://github.com/unknownamed/Django-REST-Framework-Refactoring)
 
 ## 요청·응답 미리보기
 
