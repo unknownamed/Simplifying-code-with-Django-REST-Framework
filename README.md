@@ -6,13 +6,11 @@
 
 ## API 시연
 
-<img src="docs/images/drf-apiview-api-demo.gif" width="720" alt="Django APIView 게시글 목록 조회, 상세 조회, 제목 수정과 삭제">
+<img src="docs/images/drf-apiview-api-demo.gif" width="720" alt="Django APIView 빈 목록에서 글 작성, 제목 수정, 본문 유지 확인과 삭제">
 
-[시연 영상 재생](https://cdn.jsdelivr.net/gh/unknownamed/Simplifying-code-with-Django-REST-Framework@65578e5235554922dd413dc4ba2eb661a458174d/docs/demo/playback.mp4)
+[시연 영상 재생](https://cdn.jsdelivr.net/gh/unknownamed/Simplifying-code-with-Django-REST-Framework@d84367907c851762a64742079afdd5894ad979db/docs/demo/playback.mp4)
 
-별도 로컬 SQLite DB에 준비한 데모 글로 목록 조회 → 상세 조회 → 제목 수정 → 변경 확인 → 삭제(204) → 빈 목록 확인을 실행했습니다. GIF는 실제 HTTP 요청·응답을 16:9 화면으로 정리한 기록입니다.
-
-현재 POST의 작성자 저장 제약 때문에 생성 단계는 포함하지 않았습니다. 데모 글은 Django 모델을 통해 미리 준비했습니다.
+빈 SQLite DB에서 로그인한 사용자가 글을 작성합니다(201). 시연에서 반환된 ID로 같은 글을 열고 제목만 수정한 뒤, 본문이 그대로인지 확인합니다. 글을 삭제하면 204, 목록을 다시 열면 빈 배열이 돌아옵니다.
 
 [실행 환경과 캡처 과정](docs/demo-capture.md)
 
@@ -48,7 +46,7 @@
 
 ### 현재 코드의 제약
 
-POST 핸들러는 `serializer.save()`를 호출하지만, 필수 필드인 `author`를 지정하지 않습니다. 새 글 생성은 이 부분의 보완이 필요하며, 현재 상태 확인에는 관리자에서 만든 글의 조회·수정·삭제를 사용합니다. 작성자별 수정·삭제 권한도 별도로 구현되어 있지 않습니다.
+POST 핸들러는 `serializer.save()`를 호출하지만, 필수 필드인 `author`를 지정하지 않습니다. 새 글 생성은 이 부분의 보완이 필요하며, 현재 상태 확인에는 관리자에서 만든 글의 조회·수정·삭제를 사용합니다.
 
 ## 로컬 실행
 

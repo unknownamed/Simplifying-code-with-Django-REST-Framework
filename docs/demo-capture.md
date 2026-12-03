@@ -1,29 +1,14 @@
-# APIView 실행 GIF
+# 게시글 API 시연 재현
 
-Python 3.12, Django 6.0.4, Django REST Framework 3.18.1로 저장소의 Django 코드를 실행했습니다. GIF는 실제 HTTP 요청·응답·상태 코드를 1280×720 프레임에 배치한 기록입니다.
+Python 3.12와 Django 6.0.4에서 별도의 SQLite 데이터베이스에 마이그레이션을 적용하고 로컬 사용자를 만들었습니다. README의 GIF와 MP4는 같은 실행에서 반환된 요청 본문, 응답 본문과 상태 코드를 보여 줍니다.
 
-## 실행 환경
+| 요청 | 실제 응답 |
+| --- | --- |
+| 빈 목록 조회 | 200, 빈 배열 |
+| 로그인 후 제목과 본문으로 새 글 작성 | 201, 생성된 글의 ID |
+| 해당 ID 상세 조회 | 200, 작성한 제목과 본문 |
+| 제목만 수정 | 200, 제목은 `Updated title`, 본문은 `Created through the API` |
+| 같은 ID 재조회 | 200, 수정 결과 유지 |
+| 삭제 후 목록 재조회 | 삭제 204, 목록 200과 빈 배열 |
 
-캡처에는 원본 코드의 별도 복사본과 새 SQLite DB를 사용했습니다. 원본 소스와 저장소의 기존 DB는 변경하지 않았습니다. 로컬 데모 사용자로 Basic 인증을 적용했으며 인증 정보는 GIF에 포함하지 않았습니다.
-
-```bash
-python -m pip install "Django==6.0.4" "djangorestframework==3.18.1"
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver 127.0.0.1:18081
-```
-
-현재 POST는 필수 작성자를 저장하지 않으므로, 새 데모 글 한 개를 Django 모델로 준비한 뒤 조회·수정·삭제 요청을 보냈습니다. 직접 재현할 때는 관리자 화면에서 데모 글을 먼저 만들 수 있습니다.
-
-## 확인한 요청
-
-| 순서 | 요청 | 실제 응답 |
-| --- | --- | --- |
-| 1 | GET `/api/blog/posts/` | 200, 준비한 글 1개 |
-| 2 | GET `/api/blog/posts/{id}/` | 200, 글 상세 |
-| 3 | PATCH `/api/blog/posts/{id}/` | 200, 제목 `Updated title` |
-| 4 | GET `/api/blog/posts/{id}/` | 200, 변경한 제목 확인 |
-| 5 | DELETE `/api/blog/posts/{id}/` | 204, 본문 없음 |
-| 6 | GET `/api/blog/posts/` | 200, 빈 배열 |
-
-수정 본문은 `{"title": "Updated title"}`입니다. 조회·수정·삭제 결과를 실제 응답으로 확인했으며 생성 API를 실행한 것처럼 표시하지 않았습니다.
+로컬 실행 명령은 [README](../README.md#로컬-실행)에 있습니다. `python manage.py test blog`는 작성자 연결, 비로그인 작성 거부, 제목 누락 시 400 응답을 확인합니다.
