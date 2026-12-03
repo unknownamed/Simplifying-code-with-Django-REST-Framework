@@ -10,7 +10,7 @@
 
 ## API 시연
 
-<a href="https://cdn.jsdelivr.net/gh/unknownamed/Simplifying-code-with-Django-REST-Framework@65578e5235554922dd413dc4ba2eb661a458174d/docs/demo/playback.mp4"><img src="docs/images/drf-apiview-api-demo.gif" width="720" alt="Django APIView 게시글 목록 조회, 상세 조회, 제목 수정과 삭제"></a>
+<img src="docs/images/drf-apiview-api-demo.gif" width="720" alt="Django APIView 게시글 목록 조회, 상세 조회, 제목 수정과 삭제">
 
 [시연 영상 재생](https://cdn.jsdelivr.net/gh/unknownamed/Simplifying-code-with-Django-REST-Framework@65578e5235554922dd413dc4ba2eb661a458174d/docs/demo/playback.mp4)
 
